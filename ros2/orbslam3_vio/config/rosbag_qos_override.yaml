@@ -1,0 +1,7 @@
+# Used as `ros2 bag play --qos-profile-overrides <this file>`: the ORB-SLAM3 node
+# is a bit slower than realtime, so give the image topic a deep reliable queue
+# instead of letting frames get dropped (drops break VI initialisation).
+/left_camera/image:
+  history: keep_last
+  depth: 600
+  reliability: reliable

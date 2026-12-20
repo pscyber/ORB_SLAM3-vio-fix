@@ -1,0 +1,89 @@
+CMakeLists.txt.user
+CMakeLists_modified.txt
+
+Examples/RGB-D/rgbd_tum
+
+Examples/Monocular/mono_euroc
+Examples/Monocular/mono_kitti
+Examples/Monocular/mono_tum
+Examples/Monocular/mono_tum_vi
+
+Examples/Stereo/stereo_euroc
+Examples/Stereo/stereo_kitti
+Examples/Stereo/stereo_tum_vi
+
+Examples/Monocular-Inertial/mono_inertial_euroc
+Examples/Monocular-Inertial/mono_inertial_tum_vi
+
+Examples/Stereo-Inertial/stereo_inertial_euroc
+Examples/Stereo-Inertial/stereo_inertial_tum_vi
+
+Examples/ROS/ORB_SLAM3/Mono
+Examples/ROS/ORB_SLAM3/MonoAR
+Examples/ROS/ORB_SLAM3/RGBD
+Examples/ROS/ORB_SLAM3/Stereo
+
+Examples/ROS/ORB_SLAM3/CMakeLists.txt.user
+Examples/ROS/ORB_SLAM3/build/
+
+KeyFrameTrajectory.txt
+CameraTrajectory.txt
+kf_*.txt
+f_*.txt
+Thirdparty/DBoW2/build/
+Thirdparty/DBoW2/lib/
+Thirdparty/g2o/build/
+Thirdparty/g2o/config.h
+Thirdparty/g2o/lib/
+Vocabulary/ORBvoc.txt
+build/
+
+lib/
+
+cmake_modules/
+cmake-build-debug/
+
+*.pyc
+
+# --- added for this fork -------------------------------------------------
+# object files / shared libs / build dirs anywhere
+*.o
+*.so
+*.a
+build*/
+deps/
+
+# recorded data and outputs (never commit these)
+*.bag
+*.db3
+*.mcap
+*.zip
+results/
+output/
+logs/
+*.log
+
+# evaluation / trajectory dumps
+*Trajectory*.txt
+f_*.txt
+kf_*.txt
+
+# ROS 2 python / colcon leftovers
+__pycache__/
+*.pyc
+log/
+install/
+
+# --- dataset files: NOT published with this fork --------------------------
+# Upstream ships 724 MB of dataset text files (99 % of the repository size):
+# TUM-VI / EuRoC IMU measurements, image timestamps, RGB-D associations and the
+# EuRoC ground truth. They are DATA, not code -- and they are not enough to run
+# anyway, because the images themselves are not in the repository either.
+# Excluded here; see README.md "数据集文件" for where to get them.
+Examples/*/TUM_IMU/
+Examples/*/EuRoC_IMU/
+Examples/*/TUM_TimeStamps/
+Examples/*/EuRoC_TimeStamps/
+Examples/RGB-D/associations/
+evaluation/Ground_truth/
+build/

@@ -1,0 +1,90 @@
+%YAML:1.0
+
+#--------------------------------------------------------------------------------------------
+# ORB-SLAM3 monocular-inertial (VIO) configuration for
+#   FAST-LIVO2-Dataset / CBD_Building_01
+#
+# Calibration source: FAST-LIVO2-dataset/calibration.yaml,
+#                     section "Retail_Street, CBD_Building_01"
+#   cam_fx/fy/cx/cy, cam_d0..d3   -> Camera.fx/fy/cx/cy, k1/k2/p1/p2
+#   Rcl / Pcl (camera <- LiDAR)   -> combined with the LiDAR-IMU extrinsic to
+#                                    build Tbc (body(IMU) <- camera)
+#
+# The intrinsics below are for images downscaled by 0.5 (1280x1024 -> 640x512),
+# which is what the wrapper feeds ORB-SLAM3 by default (image_scale:=0.5).
+# Distortion coefficients are resolution independent.
+#--------------------------------------------------------------------------------------------
+
+Camera.type: "PinHole"
+
+# Camera calibration and distortion parameters (OpenCV)
+Camera.fx: 646.784720
+Camera.fy: 646.657750
+Camera.cx: 313.456795
+Camera.cy: 261.399612
+
+Camera.k1: -0.076160
+Camera.k2: 0.123001
+Camera.p1: -0.001130
+Camera.p2: 0.000251
+
+# Camera resolution (after the 0.5 downscale)
+Camera.width: 640
+Camera.height: 512
+
+# Camera frames per second
+Camera.fps: 10.0
+
+# Color order of the images (0: BGR, 1: RGB). Images arrive as bgr8 from cv_bridge.
+Camera.RGB: 0
+
+# Transformation camera -> body(IMU), i.e. p_body = Tbc * p_camera.
+# Derived from calibration.yaml:
+#   R_cl, P_cl : p_cam = R_cl * p_lidar + P_cl
+#   extR, extT : p_imu = extR * p_lidar + extT   (extR = I for this dataset)
+#   Tbc        = T_imu<-lidar * (T_cam<-lidar)^-1
+Tbc: !!opencv-matrix
+   rows: 4
+   cols: 4
+   dt: f
+   data: [0.006101931, -0.006154491, 0.999962444, 0.067369950,
+         -0.999862529, 0.015379617, 0.006195979, 0.041241760,
+         -0.015417172, -0.999862785, -0.006059800, 0.076421642,
+          0.000000000, 0.000000000, 0.000000000, 1.000000000]
+
+# IMU noise, measured from this very rosbag (stationary window, 200 Hz):
+#   accel sigma 0.008 g  -> 0.33 m/s^2/sqrt(Hz)
+#   gyro  sigma 0.0025 rad/s -> 2.0e-4 rad/s/sqrt(Hz)
+# NOTE: the accelerometer in this dataset is in g, the wrapper multiplies by
+# 9.81 (imu_acc_scale:=9.81) before handing the samples to ORB-SLAM3.
+IMU.NoiseGyro: 3.0e-04   # rad/s/sqrt(Hz)  (measured 2e-4)
+IMU.NoiseAcc: 3.0e-01    # m/s^2/sqrt(Hz) (measured 0.33; FAST-LIVO2 uses 0.5)
+IMU.GyroWalk: 1.0e-04   # rad/s^2/sqrt(Hz)
+IMU.AccWalk: 1.0e-02     # m/s^3/sqrt(Hz) - needs to be >~1e-2 so the
+#            optimiser can actually estimate the accelerometer bias (measured
+#            |a| deviates ~0.1 m/s^2 from 9.81 at rest)
+IMU.Frequency: 200
+
+#--------------------------------------------------------------------------------------------
+# ORB Parameters
+#--------------------------------------------------------------------------------------------
+
+ORBextractor.nFeatures: 1000
+ORBextractor.scaleFactor: 1.2
+ORBextractor.nLevels: 8
+ORBextractor.iniThFAST: 20
+ORBextractor.minThFAST: 7
+
+#--------------------------------------------------------------------------------------------
+# Viewer Parameters
+#--------------------------------------------------------------------------------------------
+Viewer.KeyFrameSize: 0.05
+Viewer.KeyFrameLineWidth: 1
+Viewer.GraphLineWidth: 0.9
+Viewer.PointSize: 2
+Viewer.CameraSize: 0.08
+Viewer.CameraLineWidth: 3
+Viewer.ViewpointX: 0
+Viewer.ViewpointY: -0.7
+Viewer.ViewpointZ: -3.5
+Viewer.ViewpointF: 500
